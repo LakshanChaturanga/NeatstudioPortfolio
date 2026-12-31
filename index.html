@@ -14,9 +14,9 @@ h1,h2,h3,.big{font-stretch:125%;font-weight:900;text-transform:uppercase;line-he
 nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.8rem 4vw;background:#050510cc;backdrop-filter:blur(14px)}
 nav>a{display:flex;align-items:center;gap:.5rem;font-weight:800}nav img{width:32px;height:32px;object-fit:contain}
 nav div{display:flex;gap:clamp(.8rem,2.5vw,2rem);font-size:.9rem;overflow-x:auto}nav div a:hover{color:#c084fc}
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:7rem 4vw 3rem;overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;z-index:-2}
-.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#05051066,#10104044 55%,#010304aa)}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:7rem 4vw 3rem;overflow:hidden;isolation:isolate}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.15;z-index:-2;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#05051022,#10104000 55%,#01030455)}
 h1{font-size:clamp(2.6rem,10.5vw,10rem)}.hero p{max-width:34rem;margin:1.5rem 0 2rem;font-size:1.15rem}
 .btn{display:inline-block;padding:1rem 2rem;border-radius:99px;font-weight:800;background:linear-gradient(90deg,#3b82f6,#a855f7,#ec4899);margin:0 .6rem .6rem 0;transition:box-shadow .3s,transform .3s}
 .btn:hover{box-shadow:0 0 40px #a855f7aa;transform:translateY(-3px)}.line{background:none;border:1px solid #fff6}
@@ -157,6 +157,60 @@ nav div a{font-size:1.02rem;letter-spacing:.06em;text-transform:uppercase}
 .z i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--c) 0%,color-mix(in srgb,var(--c) 50%,transparent) 32%,transparent 68%);filter:url(#zs) blur(14px) brightness(.6);opacity:.16;mix-blend-mode:screen}
 @keyframes zd{from{transform:translate(0,0) scale(1)}to{transform:translate(3vw,-2.5vh) scale(1.16)}}
 @media(prefers-reduced-motion:reduce){.z{animation:none}}
+/* glass panels */
+.app,.vc,.steps div,.panel,.cc,.fv,.fvb{-webkit-backdrop-filter:blur(2.5px) saturate(1.2);backdrop-filter:blur(2.5px) saturate(1.2)}
+.cc{background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--c) 40%,transparent),#080818c4 75%)}
+.fv{background:radial-gradient(circle at 50% 0,#34f58a55,#080818c4 75%)}
+.fvb{background:radial-gradient(circle at 50% 0,#34f58a66,#07101ac4 75%)}
+.steps div{background:#ffffff14;border:1px solid #ffffff1a}
+@media(max-width:700px){.app,.vc,.steps div,.panel,.cc,.fv,.fvb{-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}}
+blockquote{-webkit-backdrop-filter:blur(2.5px) saturate(1.2);backdrop-filter:blur(2.5px) saturate(1.2);background:#ffffff14;border:1px solid #ffffff1a}
+@media(max-width:700px){blockquote{-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}}
+/* pop-up motion: buttons and panel-like areas (image + video panels keep their own animation) */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:box-shadow .4s ease,transform .4s ease,opacity .6s ease,scale .5s cubic-bezier(.22,1,.36,1)}
+.btn:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff55 50%,transparent 65%);translate:-130% 0;transition:translate .75s ease}
+.btn:hover:before{translate:130% 0}
+.btn:hover{transform:none;scale:1.06;box-shadow:0 10px 34px -6px #a855f7aa,0 0 26px #a855f766}.btn:active{scale:.97;transition-duration:.4s,.4s,.6s,.15s}
+.js .btn:not(.in){opacity:0;scale:.7}
+.js .pp{opacity:0;scale:.84;translate:0 34px;transition:opacity .6s,scale .9s cubic-bezier(.34,1.56,.64,1),translate .9s cubic-bezier(.34,1.56,.64,1),transform .25s ease-out,padding .4s,background .4s,box-shadow .4s}
+.js .row.pp{scale:.95}
+.js .pp.in{opacity:1;scale:1;translate:0 0}
+.stats div:hover{scale:1.05}
+.row,.steps div{position:relative;isolation:isolate}
+.row{border-radius:22px}
+.row:before,.steps div:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),#a855f73d,#3b82f61f 45%,transparent 72%)}
+.row:hover:before,.steps div:hover:before{opacity:1}
+.row h3{transition:translate .45s cubic-bezier(.34,1.56,.64,1)}.row:hover h3{translate:10px 0}
+@media(prefers-reduced-motion:reduce){.js .pp,.js .row.pp,.js .btn:not(.in){opacity:1;scale:1;translate:0 0}.btn:before{display:none}}
+/* Order on Fiverr panel: same smooth pop as the buttons */
+.fvb{position:relative;overflow:hidden;isolation:isolate}
+.js .fvb.r,.fvb{transition:opacity .6s ease,translate .8s cubic-bezier(.22,1,.36,1),scale .5s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+.fvb:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 38%,#ffffff30 50%,transparent 62%);translate:-130% 0;transition:translate .9s ease}
+.fvb:hover:before{translate:130% 0}
+.fvb:hover{scale:1.03;animation:none;box-shadow:0 14px 60px -10px #34f58acc,0 0 90px #34f58a66}
+.fvb:active{scale:.985;transition-duration:.6s,.8s,.15s,.45s}
+.fvb em{transition:scale .5s cubic-bezier(.22,1,.36,1),box-shadow .45s ease}
+.fvb:hover em{scale:1.08;box-shadow:0 0 46px -2px #34f58a}
+.fvb i{transition:scale .5s cubic-bezier(.22,1,.36,1)}.fvb:hover i{scale:1.12}
+@media(prefers-reduced-motion:reduce){.fvb:before{display:none}}
+/* Fiverr panel: the whole panel comes toward you a little on hover */
+.js .fvb.in:hover{scale:1.045;translate:0 -10px;animation:none;box-shadow:0 30px 70px -18px #000,0 16px 70px -10px #34f58acc,0 0 100px #34f58a66;transition-duration:.6s,.5s,.5s,.45s}
+.js .fvb.in:active{scale:.99;translate:0 -3px;transition-duration:.6s,.2s,.15s,.3s}
+/* slightly see-through buttons */
+.btn{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.btn:not(.line){background:linear-gradient(90deg,#3b82f6cc,#a855f7cc,#ec4899cc)}
+.btn.ytb{background:#ff0033cc}
+.btn:not(.line):hover{background:linear-gradient(90deg,#3b82f6f0,#a855f7f0,#ec4899f0)}
+.btn.ytb:hover{background:#ff0033f0}
+.btn.line{background:#ffffff0d}
+/* glass buttons, matching the glass panels */
+.btn{-webkit-backdrop-filter:blur(5px) saturate(1.3);backdrop-filter:blur(5px) saturate(1.3);border:1px solid #ffffff3d;text-shadow:0 1px 8px #0009}
+.btn:not(.line){background:linear-gradient(135deg,#3b82f666,#a855f755,#ec489960);box-shadow:inset 0 1px 0 #ffffff4d,inset 0 -8px 18px -10px #ffffff22,0 8px 26px -12px #a855f7}
+.btn.ytb{background:linear-gradient(135deg,#ff003366,#ff336655);border-color:#ff7a8f66;box-shadow:inset 0 1px 0 #ffffff4d,inset 0 -8px 18px -10px #ffffff22,0 8px 26px -12px #ff0033}
+.btn.line{background:linear-gradient(135deg,#ffffff1c,#ffffff08);border-color:#ffffff4d;box-shadow:inset 0 1px 0 #ffffff40}
+.btn:not(.line):hover{background:linear-gradient(135deg,#3b82f68c,#a855f77a,#ec48998a);box-shadow:inset 0 1px 0 #ffffff66,inset 0 -8px 18px -10px #ffffff33,0 12px 38px -8px #a855f7cc,0 0 30px #a855f755}
+.btn.ytb:hover{background:linear-gradient(135deg,#ff00338c,#ff33667a);box-shadow:inset 0 1px 0 #ffffff66,inset 0 -8px 18px -10px #ffffff33,0 12px 38px -8px #ff0033cc,0 0 30px #ff003355}
+.btn.line:hover{background:linear-gradient(135deg,#ffffff30,#ffffff14);box-shadow:inset 0 1px 0 #ffffff66,0 10px 30px -12px #fff6}
 </style></head><body>
 <div class="neb" aria-hidden="true"><i style="--c:#10b981;opacity:.32;width:70vmax;height:70vmax;left:-22vmax;top:-26vmax;animation-duration:60s"></i><i style="--c:#7c3aed;opacity:.3;width:72vmax;height:72vmax;right:-26vmax;top:-10vmax;animation-duration:70s;animation-delay:-20s"></i><i style="--c:#2563eb;opacity:.28;width:66vmax;height:66vmax;left:-24vmax;bottom:-18vmax;animation-duration:65s;animation-delay:-10s"></i><i style="--c:#a855f7;opacity:.22;width:55vmax;height:55vmax;left:30vw;top:30vh;animation-duration:75s;animation-delay:-30s"></i><i style="--c:#22c55e;opacity:.22;width:55vmax;height:55vmax;right:-14vmax;bottom:-24vmax;animation-duration:55s;animation-delay:-5s"></i><i style="--c:#3b82f6;opacity:.16;width:45vmax;height:45vmax;left:35vw;top:-20vmax;animation-duration:80s;animation-delay:-15s"></i></div>
 <div class="zones" aria-hidden="true"><div class="z" style="--c:#10b981;--s:64vmin;left:16%;top:24%;animation-duration:48s"><i></i></div><div class="z" style="--c:#7c3aed;--s:68vmin;left:84%;top:34%;animation-duration:56s;animation-delay:-14s"><i></i></div><div class="z" style="--c:#2563eb;--s:68vmin;left:22%;top:80%;animation-duration:52s;animation-delay:-8s"><i></i></div><div class="z" style="--c:#c026d3;--s:60vmin;left:80%;top:82%;animation-duration:60s;animation-delay:-24s"><i></i></div></div>
@@ -173,9 +227,9 @@ nav div a{font-size:1.02rem;letter-spacing:.06em;text-transform:uppercase}
 <div class="films"><figure class="r vc lead"><div class="vw"><video src="videos/neat-studio-intro.mp4" poster="videos/neat-studio-intro.jpg" controls playsinline preload="none"></video></div><figcaption><em>Showreel</em><b>Neat Studio Intro</b><span>Our showreel of high-energy ads and promos.</span></figcaption></figure><figure class="r vc "><div class="vw"><video src="videos/kongcept-brand-intro.mp4" poster="videos/kongcept-brand-intro.jpg" controls playsinline preload="none"></video></div><figcaption><em>Brand intro</em><b>Kongcept Brand Introduction</b><span>A digital introduction built around a brand.</span></figcaption></figure><figure class="r vc "><div class="vw"><video src="videos/feel-the-soul-intro.mp4" poster="videos/feel-the-soul-intro.jpg" controls playsinline preload="none"></video></div><figcaption><em>Channel intro</em><b>Feel the Soul</b><span>The cinematic introduction for my YouTube channel.</span></figcaption></figure><figure class="r vc "><div class="vw"><video src="videos/overlords.mp4" poster="videos/overlords.jpg" controls playsinline preload="none"></video></div><figcaption><em>Cinematic edit</em><b>Overlords</b><span>A cinematic video edit.</span></figcaption></figure><figure class="r vc "><div class="vw"><video src="videos/lone-warriors.mp4" poster="videos/lone-warriors.jpg" controls playsinline preload="none"></video></div><figcaption><em>Cinematic edit</em><b>Lone Warriors</b><span>A cinematic video edit.</span></figcaption></figure><figure class="r vc "><div class="vw"><video src="videos/bahamas-trip-teaser.mp4" poster="videos/bahamas-trip-teaser.jpg" controls playsinline preload="none"></video></div><figcaption><em>Travel teaser</em><b>Bahamas Trip Teaser</b><span>A travel teaser with fast, cinematic pacing.</span></figcaption></figure><figure class="r vc "><div class="vw"><video src="videos/snowy-intro.mp4" poster="videos/snowy-intro.jpg" controls playsinline preload="none"></video></div><figcaption><em>Animated intro</em><b>Snowy Intro</b><span>An animated intro with atmosphere.</span></figcaption></figure><h3 class="vh">Vertical edits for social media</h3><div class="tallrow"><figure class="r vc tall"><div class="vw"><video src="videos/football-hype-intro.mp4" poster="videos/football-hype-intro.jpg" controls playsinline preload="none"></video></div><figcaption><em>Hype intro</em><b>High School Football Team Hype Intro</b><span>A hype-paced intro for a football team.</span></figcaption></figure><figure class="r vc tall"><div class="vw"><video src="videos/micdrop-nation-intro.mp4" poster="videos/micdrop-nation-intro.jpg" controls playsinline preload="none"></video></div><figcaption><em>Brand intro</em><b>Micdrop Nation Introduction</b><span>A bold introduction for Micdrop Nation.</span></figcaption></figure></div></div>
 <div class="yt r pop"><video class="bgv" src="videos/feel-the-soul-intro.mp4" poster="videos/feel-the-soul-intro.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><img class="logo" src="art/feel-the-soul-logo.jpg" width="600" height="600" loading="lazy" alt="Feel the Soul channel logo"><div><svg class="ytl" viewBox="0 0 64 45" aria-hidden="true"><rect width="64" height="45" rx="12" fill="#ff0033"/><path d="m26 13 18 9.500L26 32z" fill="#fff"/></svg><h3>Feel the Soul</h3><p>More than <b>6 million views</b> on my YouTube channel. Watch cinematic stories and edits.</p><a class="btn ytb" href="https://www.youtube.com/@feelthesoul6361/videos" target="_blank" rel="noopener">Visit Feel the Soul on YouTube</a></div></div></section>
 <section id="services"><h2 class="r">What we <span class="g">create</span></h2>
-<div class="row r"><h3>Hype videos</h3><p>Cinematic high-energy edits for trailers, promos and social content that demands engagement.</p></div>
-<div class="row r"><h3>Ad videos</h3><p>Conversion-focused videos with strategic pacing, compelling hooks and polished visuals.</p></div>
-<div class="row r"><h3>Intros</h3><p>Clean, modern motion graphics that make your channel or business unforgettable.</p></div></section>
+<div class="row"><h3>Hype videos</h3><p>Cinematic high-energy edits for trailers, promos and social content that demands engagement.</p></div>
+<div class="row"><h3>Ad videos</h3><p>Conversion-focused videos with strategic pacing, compelling hooks and polished visuals.</p></div>
+<div class="row"><h3>Intros</h3><p>Clean, modern motion graphics that make your channel or business unforgettable.</p></div></section>
 <section id="art"><h2 class="r">Imagination, <span class="g">made real</span></h2><p class="sub r">I was creating realistic worlds in Photoshop before the AI era, matching light, shadow, colour and perspective by hand until the impossible looked photographed.</p>
 <div class="arts"><button class="art r" data-full="art/spiderman-gwen.jpg"><img width="1167" height="1750" src="art/spiderman-gwen.jpg" loading="lazy" alt="Spider-Man and Gwen fan art"><span><b>Spider-Man and Gwen</b>Fan art with selective colour</span></button><button class="art r" data-full="art/minus-one.jpg"><img width="1383" height="1750" src="art/minus-one.jpg" loading="lazy" alt="Godzilla Minus One fan poster"><span><b>Godzilla Minus One</b>Fan poster artwork</span></button><button class="art r" data-full="art/godzilla.jpg"><img width="1400" height="1750" src="art/godzilla.jpg" loading="lazy" alt="Godzilla in Sigiriya fan art"><span><b>Godzilla in Sigiriya</b>Fan art: the giant rises behind the ancient rock</span></button><button class="art r" data-full="art/white-snake.jpg"><img width="1400" height="1750" src="art/white-snake.jpg" loading="lazy" alt="White Snake of Sigiriya: A giant serpent coils around the rock"><span><b>White Snake of Sigiriya</b>A giant serpent coils around the rock</span></button><button class="art r" data-full="art/optimus.jpg"><img width="1400" height="1750" src="art/optimus.jpg" loading="lazy" alt="Guardian of Sigiriya: Optimus Prime fan art"><span><b>Guardian of Sigiriya</b>Optimus Prime fan art</span></button><button class="art r" data-full="art/raamuwa.jpg"><img width="1400" height="1715" src="art/raamuwa.jpg" loading="lazy" alt="Raamuwa: Fan poster for my favourite mentor, Randika Wijesinghe"><span><b>Raamuwa</b>Fan poster for my favourite mentor, Randika Wijesinghe</span></button><button class="art r" data-full="art/diyaluma.jpg"><img width="1400" height="1750" src="art/diyaluma.jpg" loading="lazy" alt="Alien Visit at Diyaluma: A UFO arrives at the falls"><span><b>Alien Visit at Diyaluma</b>A UFO arrives at the falls</span></button><button class="art r" data-full="art/wukong.jpg"><img width="1167" height="1750" src="art/wukong.jpg" loading="lazy" alt="Wukong in Sri Lanka: Monkey King fan art"><span><b>Wukong in Sri Lanka</b>Monkey King fan art</span></button><button class="art r" data-full="art/ethereal.jpg"><img width="1400" height="1750" src="art/ethereal.jpg" loading="lazy" alt="Ethereal Girl: Fantasy portrait retouching"><span><b>Ethereal Girl</b>Fantasy portrait retouching</span></button></div></section>
 <section id="software"><h2 class="r">Software <span class="g">creations</span></h2><p class="sub r">Apps designed and built by Lakshan Chaturanga.</p>
@@ -200,7 +254,6 @@ box.onclick=e=>e.target===box&&box.close();
 addEventListener('scroll',()=>document.getElementById('bar').style.scale=scrollY/Math.max(1,document.body.scrollHeight-innerHeight)+' 1',{passive:true});
 if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
 document.querySelectorAll('.app,.art,.lead video').forEach(el=>{el.onpointermove=e=>{const r=el.getBoundingClientRect();el.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*6}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*6}deg)`};el.onpointerleave=()=>el.style.transform=''});
-document.querySelectorAll('.btn').forEach(el=>{el.onpointermove=e=>{const r=el.getBoundingClientRect();el.style.translate=(e.clientX-r.left-r.width/2)*.2+'px '+(e.clientY-r.top-r.height/2)*.3+'px'};el.onpointerleave=()=>el.style.translate=''});
 }
 </script>
 <script>
@@ -262,5 +315,20 @@ rx+=((lx??-99)-rx)*.18;ry+=((ly??-99)-ry)*.18;ring.style.translate=rx+'px '+ry+'
 <script>
 (()=>{const v=document.querySelector('.bgv');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.2}).observe(v.parentElement)})();
+</script>
+<script>
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.row,.steps div,.stats div').forEach(e=>e.classList.add('pp'));
+// pop in on scroll, items that appear together come in one after another
+const io2=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{io2.unobserve(e.target);setTimeout(()=>e.target.classList.add('in'),i*110)}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.pp,.btn').forEach(e=>io2.observe(e));
+// cursor light + gentle tilt on the What we create rows and the step panels
+if(!calm&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('.row,.steps div').forEach(el=>{const k=el.matches('.row')?3:8;
+el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+el.style.setProperty('--mx',px*100+'%');el.style.setProperty('--my',py*100+'%');
+el.style.transform=`perspective(1000px) rotateY(${(px-.5)*k}deg) rotateX(${-(py-.5)*k}deg)`});
+el.addEventListener('pointerleave',()=>el.style.transform='')});
+})();
 </script>
 </body></html>
