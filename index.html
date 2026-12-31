@@ -254,14 +254,14 @@ const mkst=()=>({x:R(0,W),y:R(0,H),r:Math.random()<.06?R(1.4,2):R(.45,1.25),o:R(
 const size=()=>{const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;for(const[k,q]of[[c,x],[b,y]]){k.width=W*d;k.height=H*d;k.style.width=W+'px';k.style.height=H+'px';q.setTransform(d,0,0,d,0,0)}
 if(ow!==W){const m=W<700;ow=W;ST=Array.from({length:m?80:190},mkst)}};
 size();addEventListener('resize',size);
-const spark=(px,py,n,f)=>{for(let i=0;i<n&&S.length<350;i++){const a=R(0,6.28),v=R(.3,f);S.push({x:px,y:py,a:Math.cos(a)*v,b:Math.sin(a)*v,l:1,r:R(1.5,4),h:hp()})}};
+const spark=(px,py,n,f)=>{for(let i=0;i<n&&S.length<100;i++){const a=R(0,6.28),v=R(.3,f);S.push({x:px,y:py,a:Math.cos(a)*v,b:Math.sin(a)*v,l:1,r:R(1,2.6),h:hp()})}};
 const dot=(q,px,py,r,h,o)=>{q.fillStyle=h<0?`hsla(0,0%,100%,${o*.16})`:`hsla(${h},100%,70%,${o*.18})`;q.beginPath();q.arc(px,py,r*3.5,0,7);q.fill();q.fillStyle=h<0?`hsla(0,0%,100%,${o})`:`hsla(${h},100%,90%,${o})`;q.beginPath();q.arc(px,py,r,0,7);q.fill()};
 const meteor=()=>{const a=R(.45,.8),sp=R(11,18);M.push({x:R(W*.2,W*1.1),y:R(-60,H*.4),vx:-Math.cos(a)*sp,vy:Math.sin(a)*sp,L:R(120,240),h:[145,215,270][Math.random()*3|0]})};
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(e.pointerType!=='mouse')return;
 if(lx===undefined){rx=mx;ry=my}g.style.opacity=ring.style.opacity=1;g.style.translate=mx+'px '+my+'px';
-const d=Math.hypot(mx-(lx??mx),my-(ly??my)),n=Math.min(8,1+d/8|0);for(let i=0;i<n;i++)spark(mx-(mx-(lx??mx))*i/n,my-(my-(ly??my))*i/n,1,1.4);lx=mx;ly=my;
+const d=Math.hypot(mx-(lx??mx),my-(ly??my)),n=Math.min(3,d/16|0);for(let i=0;i<n;i++)spark(mx-(mx-(lx??mx))*i/n,my-(my-(ly??my))*i/n,1,1.4);lx=mx;ly=my;
 ring.classList.toggle('hot',!!e.target.closest('a,button,video'))});
-addEventListener('pointerdown',e=>spark(e.clientX,e.clientY,45,6));
+addEventListener('pointerdown',e=>spark(e.clientX,e.clientY,16,5));
 for(const ev of['pointerup','pointercancel'])addEventListener(ev,e=>{if(e.pointerType!=='mouse')mx=my=-999});
 document.documentElement.addEventListener('pointerleave',()=>{mx=my=-999;g.style.opacity=ring.style.opacity=0});
 (function draw(t){t=t||0;x.clearRect(0,0,W,H);y.clearRect(0,0,W,H);x.globalCompositeOperation=y.globalCompositeOperation='lighter';
@@ -276,7 +276,7 @@ for(const m of M){const n=Math.hypot(m.vx,m.vy),tx=m.x-m.vx/n*m.L,ty=m.y-m.vy/n*
 gr.addColorStop(0,`hsla(${m.h},100%,92%,1)`);gr.addColorStop(.3,`hsla(${m.h},100%,70%,.5)`);gr.addColorStop(1,`hsla(${m.h},100%,60%,0)`);
 y.strokeStyle=gr;y.lineWidth=2;y.lineCap='round';y.beginPath();y.moveTo(m.x,m.y);y.lineTo(tx,ty);y.stroke();dot(y,m.x,m.y,2,m.h,1);m.x+=m.vx;m.y+=m.vy}
 M=M.filter(m=>m.x>-300&&m.y<H+300);
-S=S.filter(p=>p.l>0);for(const p of S){p.x+=p.a;p.y+=p.b;p.a*=.97;p.b=p.b*.97+.03;p.l-=.02;if(p.l>0)dot(x,p.x,p.y,p.r*p.l,p.h,p.l)}
+S=S.filter(p=>p.l>0);for(const p of S){p.x+=p.a;p.y+=p.b;p.a*=.97;p.b=p.b*.97+.03;p.l-=.035;if(p.l>0)dot(x,p.x,p.y,p.r*p.l,p.h,p.l)}
 rx+=((lx??-99)-rx)*.18;ry+=((ly??-99)-ry)*.18;ring.style.translate=rx+'px '+ry+'px';requestAnimationFrame(draw)})();
 })();
 </script>
