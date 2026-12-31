@@ -11,7 +11,7 @@ body{background:#050510;color:#fff;font:400 1rem/1.7 Archivo,system-ui,sans-seri
 a{color:inherit;text-decoration:none}img,video{max-width:100%;display:block}
 h1,h2,h3,.big{font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.02em}
 .g{background:linear-gradient(90deg,#60a5fa,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.8rem 4vw;background:#050510ee}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.8rem 4vw;background:#050510cc;backdrop-filter:blur(14px)}
 nav>a{display:flex;align-items:center;gap:.5rem;font-weight:800}nav img{width:32px;height:32px;object-fit:contain}
 nav div{display:flex;gap:clamp(.8rem,2.5vw,2rem);font-size:.9rem;overflow-x:auto}nav div a:hover{color:#c084fc}
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:7rem 4vw 3rem;overflow:hidden;isolation:isolate}
@@ -158,11 +158,14 @@ nav div a{font-size:1.02rem;letter-spacing:.06em;text-transform:uppercase}
 @keyframes zd{from{transform:translate(0,0) scale(1)}to{transform:translate(3vw,-2.5vh) scale(1.16)}}
 @media(prefers-reduced-motion:reduce){.z{animation:none}}
 /* glass panels */
+.app,.vc,.steps div,.panel,.cc,.fv,.fvb{-webkit-backdrop-filter:blur(2.5px) saturate(1.2);backdrop-filter:blur(2.5px) saturate(1.2)}
 .cc{background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--c) 40%,transparent),#080818c4 75%)}
 .fv{background:radial-gradient(circle at 50% 0,#34f58a55,#080818c4 75%)}
 .fvb{background:radial-gradient(circle at 50% 0,#34f58a66,#07101ac4 75%)}
 .steps div{background:#ffffff14;border:1px solid #ffffff1a}
-blockquote{background:#ffffff18;border:1px solid #ffffff1a}
+@media(max-width:700px){.app,.vc,.steps div,.panel,.cc,.fv,.fvb{-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}}
+blockquote{-webkit-backdrop-filter:blur(2.5px) saturate(1.2);backdrop-filter:blur(2.5px) saturate(1.2);background:#ffffff14;border:1px solid #ffffff1a}
+@media(max-width:700px){blockquote{-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}}
 /* pop-up motion: buttons and panel-like areas (image + video panels keep their own animation) */
 .btn{position:relative;overflow:hidden;isolation:isolate;transition:box-shadow .4s ease,transform .4s ease,opacity .6s ease,scale .5s cubic-bezier(.22,1,.36,1)}
 .btn:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff55 50%,transparent 65%);translate:-130% 0;transition:translate .75s ease}
@@ -194,44 +197,20 @@ blockquote{background:#ffffff18;border:1px solid #ffffff1a}
 .js .fvb.in:hover{scale:1.045;translate:0 -10px;animation:none;box-shadow:0 30px 70px -18px #000,0 16px 70px -10px #34f58acc,0 0 100px #34f58a66;transition-duration:.6s,.5s,.5s,.45s}
 .js .fvb.in:active{scale:.99;translate:0 -3px;transition-duration:.6s,.2s,.15s,.3s}
 /* slightly see-through buttons */
+.btn{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .btn:not(.line){background:linear-gradient(90deg,#3b82f6cc,#a855f7cc,#ec4899cc)}
 .btn.ytb{background:#ff0033cc}
 .btn:not(.line):hover{background:linear-gradient(90deg,#3b82f6f0,#a855f7f0,#ec4899f0)}
 .btn.ytb:hover{background:#ff0033f0}
 .btn.line{background:#ffffff0d}
 /* glass buttons, matching the glass panels */
-.btn{border:1px solid #ffffff3d;text-shadow:0 1px 8px #0009}
+.btn{-webkit-backdrop-filter:blur(5px) saturate(1.3);backdrop-filter:blur(5px) saturate(1.3);border:1px solid #ffffff3d;text-shadow:0 1px 8px #0009}
 .btn:not(.line){background:linear-gradient(135deg,#3b82f666,#a855f755,#ec489960);box-shadow:inset 0 1px 0 #ffffff4d,inset 0 -8px 18px -10px #ffffff22,0 8px 26px -12px #a855f7}
 .btn.ytb{background:linear-gradient(135deg,#ff003366,#ff336655);border-color:#ff7a8f66;box-shadow:inset 0 1px 0 #ffffff4d,inset 0 -8px 18px -10px #ffffff22,0 8px 26px -12px #ff0033}
 .btn.line{background:linear-gradient(135deg,#ffffff1c,#ffffff08);border-color:#ffffff4d;box-shadow:inset 0 1px 0 #ffffff40}
 .btn:not(.line):hover{background:linear-gradient(135deg,#3b82f68c,#a855f77a,#ec48998a);box-shadow:inset 0 1px 0 #ffffff66,inset 0 -8px 18px -10px #ffffff33,0 12px 38px -8px #a855f7cc,0 0 30px #a855f755}
 .btn.ytb:hover{background:linear-gradient(135deg,#ff00338c,#ff33667a);box-shadow:inset 0 1px 0 #ffffff66,inset 0 -8px 18px -10px #ffffff33,0 12px 38px -8px #ff0033cc,0 0 30px #ff003355}
 .btn.line:hover{background:linear-gradient(135deg,#ffffff30,#ffffff14);box-shadow:inset 0 1px 0 #ffffff66,0 10px 30px -12px #fff6}
-/* ===== performance layer ===== */
-/* real glass blur only on desktop-class screens; never on the moving reviews marquee */
-@media (pointer:fine) and (min-width:701px){
-nav{background:#050510cc;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.app,.vc,.steps div,.panel,.cc,.fv,.fvb{-webkit-backdrop-filter:blur(2.5px) saturate(1.2);backdrop-filter:blur(2.5px) saturate(1.2)}
-.btn{-webkit-backdrop-filter:blur(5px) saturate(1.3);backdrop-filter:blur(5px) saturate(1.3)}
-}
-/* phones and tablets: same look, no per-frame filters. Soft glow is baked into the gradients instead of blur()/SVG filters */
-@media (pointer:coarse),(max-width:700px){
-.neb i{--d:color-mix(in srgb,var(--c) 42%,#000);filter:none;mix-blend-mode:normal;background:radial-gradient(circle,var(--d) 0,color-mix(in srgb,var(--d) 65%,transparent) 22%,color-mix(in srgb,var(--d) 30%,transparent) 44%,color-mix(in srgb,var(--d) 8%,transparent) 58%,transparent 66%)}
-.neb i:nth-child(6),.neb:after{display:none}
-.z i{--d:color-mix(in srgb,var(--c) 60%,#000);filter:none;mix-blend-mode:normal;background:radial-gradient(circle,var(--d) 0,color-mix(in srgb,var(--d) 50%,transparent) 32%,transparent 68%)}
-.steps div{background:#ffffff1c}
-.app{background:radial-gradient(circle at 0 50%,color-mix(in srgb,var(--c) 28%,transparent),#ffffff0f 60%)}
-.app,.vc,.steps div,.panel,.cc,.fv,.fvb{-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px)}
-#glow,#ring{display:none}
-}
-/* animations that are off-screen are paused (toggled from JS) */
-.paused,.paused:before,.paused:after,.marq.paused>div{animation-play-state:paused!important}
-/* Order on Fiverr panel: a little smaller */
-.fvb{max-width:740px;padding:clamp(1.5rem,4.5vw,3rem) 1rem;border-radius:26px;gap:.4rem}
-.fvb i{font-size:clamp(2.1rem,5.5vw,3.3rem)}
-.fvb b{font-size:clamp(1.5rem,4.8vw,3.2rem)}
-.fvb span{font-size:clamp(.95rem,1.9vw,1.1rem)}
-.fvb em{margin-top:.6rem;padding:.75rem 2rem;font-size:clamp(1rem,2.2vw,1.3rem)}
 </style></head><body>
 <div class="neb" aria-hidden="true"><i style="--c:#10b981;opacity:.32;width:70vmax;height:70vmax;left:-22vmax;top:-26vmax;animation-duration:60s"></i><i style="--c:#7c3aed;opacity:.3;width:72vmax;height:72vmax;right:-26vmax;top:-10vmax;animation-duration:70s;animation-delay:-20s"></i><i style="--c:#2563eb;opacity:.28;width:66vmax;height:66vmax;left:-24vmax;bottom:-18vmax;animation-duration:65s;animation-delay:-10s"></i><i style="--c:#a855f7;opacity:.22;width:55vmax;height:55vmax;left:30vw;top:30vh;animation-duration:75s;animation-delay:-30s"></i><i style="--c:#22c55e;opacity:.22;width:55vmax;height:55vmax;right:-14vmax;bottom:-24vmax;animation-duration:55s;animation-delay:-5s"></i><i style="--c:#3b82f6;opacity:.16;width:45vmax;height:45vmax;left:35vw;top:-20vmax;animation-duration:80s;animation-delay:-15s"></i></div>
 <div class="zones" aria-hidden="true"><div class="z" style="--c:#10b981;--s:64vmin;left:16%;top:24%;animation-duration:48s"><i></i></div><div class="z" style="--c:#7c3aed;--s:68vmin;left:84%;top:34%;animation-duration:56s;animation-delay:-14s"><i></i></div><div class="z" style="--c:#2563eb;--s:68vmin;left:22%;top:80%;animation-duration:52s;animation-delay:-8s"><i></i></div><div class="z" style="--c:#c026d3;--s:60vmin;left:80%;top:82%;animation-duration:60s;animation-delay:-24s"><i></i></div></div>
@@ -281,7 +260,7 @@ document.querySelectorAll('.app,.art,.lead video').forEach(el=>{el.onpointermove
 (()=>{
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const c=document.getElementById('fx'),b=document.getElementById('bgfx'),x=c.getContext('2d'),y=b.getContext('2d'),g=document.getElementById('glow'),ring=document.getElementById('ring');
-let W,H,S=[],A=[],M=[],ST=[],ZP=[],mx=-999,my=-999,rx=-99,ry=-99,lx,ly,ow=0,nm=700,fxd=false;
+let W,H,S=[],A=[],M=[],ST=[],ZP=[],mx=-999,my=-999,rx=-99,ry=-99,lx,ly,ow=0,nm=700;
 const R=(a,b)=>a+Math.random()*(b-a);
 const hp=()=>{const r=Math.random();return r<.6?-1:r<.75?R(125,160):r<.88?R(205,225):R(260,285)};
 // smoke zones (match the .z blobs): centre as fraction of screen, radius as fraction of the short side, hue
@@ -292,20 +271,20 @@ const mkst=()=>({x:R(0,W),y:R(0,H),r:Math.random()<.06?R(1.4,2):R(.45,1.25),o:R(
 const mk=()=>({x:R(0,W),y:R(0,H),a:R(0,6.28),s:R(.08,.4),px:0,py:0,r:R(.4,1.4),h:hp(),t:R(0,6)});
 // glowing particles that live inside a smoke zone and slowly orbit its centre
 const mkz=zi=>{const d=Math.abs((Math.random()+Math.random()+Math.random()-1.5)/1.5);return{z:zi,a:R(0,6.28),d,sp:(Math.random()<.5?-1:1)*R(.0007,.0022)/(.35+d),px:0,py:0,r:R(.5,1.9),h:Math.random()<.18?-1:ZN[zi].h+R(-14,14),t:R(0,6)}};
-const size=()=>{const d=Math.min(devicePixelRatio,innerWidth<700?1.5:2);W=innerWidth;H=innerHeight;for(const[k,q]of[[c,x],[b,y]]){k.width=W*d;k.height=H*d;k.style.width=W+'px';k.style.height=H+'px';q.setTransform(d,0,0,d,0,0)}
-if(ow!==W){const m=W<700;ow=W;A=Array.from({length:m?9:20},mk);ST=Array.from({length:m?36:90},mkst);ZP=ZN.flatMap((_,zi)=>Array.from({length:m?3:7},()=>mkz(zi)))}};
+const size=()=>{const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;for(const[k,q]of[[c,x],[b,y]]){k.width=W*d;k.height=H*d;k.style.width=W+'px';k.style.height=H+'px';q.setTransform(d,0,0,d,0,0)}
+if(ow!==W){const m=W<700;ow=W;A=Array.from({length:m?22:50},mk);ST=Array.from({length:m?80:190},mkst);ZP=ZN.flatMap((_,zi)=>Array.from({length:m?7:17},()=>mkz(zi)))}};
 size();addEventListener('resize',size);
-const spark=(px,py,n,f)=>{for(let i=0;i<n&&S.length<30;i++){const a=R(0,6.28),v=R(.3,f);S.push({x:px,y:py,a:Math.cos(a)*v,b:Math.sin(a)*v,l:1,r:R(1.5,4),h:hp()})}};
+const spark=(px,py,n,f)=>{for(let i=0;i<n&&S.length<350;i++){const a=R(0,6.28),v=R(.3,f);S.push({x:px,y:py,a:Math.cos(a)*v,b:Math.sin(a)*v,l:1,r:R(1.5,4),h:hp()})}};
 const dot=(q,px,py,r,h,o)=>{q.fillStyle=h<0?`hsla(0,0%,100%,${o*.16})`:`hsla(${h},100%,70%,${o*.18})`;q.beginPath();q.arc(px,py,r*3.5,0,7);q.fill();q.fillStyle=h<0?`hsla(0,0%,100%,${o})`:`hsla(${h},100%,90%,${o})`;q.beginPath();q.arc(px,py,r,0,7);q.fill()};
 const meteor=()=>{const a=R(.45,.8),sp=R(11,18);M.push({x:R(W*.2,W*1.1),y:R(-60,H*.4),vx:-Math.cos(a)*sp,vy:Math.sin(a)*sp,L:R(120,240),h:[145,215,270][Math.random()*3|0]})};
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(e.pointerType!=='mouse')return;
 if(lx===undefined){rx=mx;ry=my}g.style.opacity=ring.style.opacity=1;g.style.translate=mx+'px '+my+'px';
-const d=Math.hypot(mx-(lx??mx),my-(ly??my)),n=d>6?1:0;for(let i=0;i<n;i++)spark(mx-(mx-(lx??mx))*i/n,my-(my-(ly??my))*i/n,1,1.4);lx=mx;ly=my;
+const d=Math.hypot(mx-(lx??mx),my-(ly??my)),n=Math.min(8,1+d/8|0);for(let i=0;i<n;i++)spark(mx-(mx-(lx??mx))*i/n,my-(my-(ly??my))*i/n,1,1.4);lx=mx;ly=my;
 ring.classList.toggle('hot',!!e.target.closest('a,button,video'))});
-addEventListener('pointerdown',e=>spark(e.clientX,e.clientY,e.pointerType==='mouse'?10:3,4));
+addEventListener('pointerdown',e=>spark(e.clientX,e.clientY,45,6));
 for(const ev of['pointerup','pointercancel'])addEventListener(ev,e=>{if(e.pointerType!=='mouse')mx=my=-999});
 document.documentElement.addEventListener('pointerleave',()=>{mx=my=-999;g.style.opacity=ring.style.opacity=0});
-(function draw(t){t=t||0;if(S.length||fxd){x.clearRect(0,0,W,H);fxd=false}y.clearRect(0,0,W,H);x.globalCompositeOperation=y.globalCompositeOperation='lighter';
+(function draw(t){t=t||0;x.clearRect(0,0,W,H);y.clearRect(0,0,W,H);x.globalCompositeOperation=y.globalCompositeOperation='lighter';
 // fixed white stars
 for(const p of ST){const s2=Math.sin(t/(650/p.w)+p.t),o=Math.min(1,p.o*(.6+.4*s2));
 y.fillStyle=`rgba(255,255,255,${o*.14})`;y.beginPath();y.arc(p.x,p.y,p.r*3,0,7);y.fill();
@@ -330,7 +309,7 @@ gr.addColorStop(0,`hsla(${m.h},100%,92%,1)`);gr.addColorStop(.3,`hsla(${m.h},100
 y.strokeStyle=gr;y.lineWidth=2;y.lineCap='round';y.beginPath();y.moveTo(m.x,m.y);y.lineTo(tx,ty);y.stroke();dot(y,m.x,m.y,2,m.h,1);m.x+=m.vx;m.y+=m.vy}
 M=M.filter(m=>m.x>-300&&m.y<H+300);
 S=S.filter(p=>p.l>0);for(const p of S){p.x+=p.a;p.y+=p.b;p.a*=.97;p.b=p.b*.97+.03;p.l-=.02;if(p.l>0)dot(x,p.x,p.y,p.r*p.l,p.h,p.l)}
-rx+=((lx??-99)-rx)*.18;ry+=((ly??-99)-ry)*.18;if(S.length)fxd=true;ring.style.translate=rx+'px '+ry+'px';requestAnimationFrame(draw)})();
+rx+=((lx??-99)-rx)*.18;ry+=((ly??-99)-ry)*.18;ring.style.translate=rx+'px '+ry+'px';requestAnimationFrame(draw)})();
 })();
 </script>
 <script>
@@ -351,9 +330,5 @@ el.style.setProperty('--mx',px*100+'%');el.style.setProperty('--my',py*100+'%');
 el.style.transform=`perspective(1000px) rotateY(${(px-.5)*k}deg) rotateX(${-(py-.5)*k}deg)`});
 el.addEventListener('pointerleave',()=>el.style.transform='')});
 })();
-</script>
-<script>
-(()=>{const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('paused',!e.isIntersecting)),{rootMargin:'120px'});
-document.querySelectorAll('.g,.cc,.fv,.fvb,.panel,.wa,.marq,.yt .logo').forEach(e=>po.observe(e))})();
 </script>
 </body></html>
