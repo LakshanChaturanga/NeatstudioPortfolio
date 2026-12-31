@@ -226,6 +226,12 @@ nav{background:#050510cc;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur
 }
 /* animations that are off-screen are paused (toggled from JS) */
 .paused,.paused:before,.paused:after,.marq.paused>div{animation-play-state:paused!important}
+/* Order on Fiverr panel: a little smaller */
+.fvb{max-width:740px;padding:clamp(1.5rem,4.5vw,3rem) 1rem;border-radius:26px;gap:.4rem}
+.fvb i{font-size:clamp(2.1rem,5.5vw,3.3rem)}
+.fvb b{font-size:clamp(1.5rem,4.8vw,3.2rem)}
+.fvb span{font-size:clamp(.95rem,1.9vw,1.1rem)}
+.fvb em{margin-top:.6rem;padding:.75rem 2rem;font-size:clamp(1rem,2.2vw,1.3rem)}
 </style></head><body>
 <div class="neb" aria-hidden="true"><i style="--c:#10b981;opacity:.32;width:70vmax;height:70vmax;left:-22vmax;top:-26vmax;animation-duration:60s"></i><i style="--c:#7c3aed;opacity:.3;width:72vmax;height:72vmax;right:-26vmax;top:-10vmax;animation-duration:70s;animation-delay:-20s"></i><i style="--c:#2563eb;opacity:.28;width:66vmax;height:66vmax;left:-24vmax;bottom:-18vmax;animation-duration:65s;animation-delay:-10s"></i><i style="--c:#a855f7;opacity:.22;width:55vmax;height:55vmax;left:30vw;top:30vh;animation-duration:75s;animation-delay:-30s"></i><i style="--c:#22c55e;opacity:.22;width:55vmax;height:55vmax;right:-14vmax;bottom:-24vmax;animation-duration:55s;animation-delay:-5s"></i><i style="--c:#3b82f6;opacity:.16;width:45vmax;height:45vmax;left:35vw;top:-20vmax;animation-duration:80s;animation-delay:-15s"></i></div>
 <div class="zones" aria-hidden="true"><div class="z" style="--c:#10b981;--s:64vmin;left:16%;top:24%;animation-duration:48s"><i></i></div><div class="z" style="--c:#7c3aed;--s:68vmin;left:84%;top:34%;animation-duration:56s;animation-delay:-14s"><i></i></div><div class="z" style="--c:#2563eb;--s:68vmin;left:22%;top:80%;animation-duration:52s;animation-delay:-8s"><i></i></div><div class="z" style="--c:#c026d3;--s:60vmin;left:80%;top:82%;animation-duration:60s;animation-delay:-24s"><i></i></div></div>
@@ -296,7 +302,7 @@ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(e.pointerType!==
 if(lx===undefined){rx=mx;ry=my}g.style.opacity=ring.style.opacity=1;g.style.translate=mx+'px '+my+'px';
 const d=Math.hypot(mx-(lx??mx),my-(ly??my)),n=d>6?1:0;for(let i=0;i<n;i++)spark(mx-(mx-(lx??mx))*i/n,my-(my-(ly??my))*i/n,1,1.4);lx=mx;ly=my;
 ring.classList.toggle('hot',!!e.target.closest('a,button,video'))});
-addEventListener('pointerdown',e=>spark(e.clientX,e.clientY,10,6));
+addEventListener('pointerdown',e=>spark(e.clientX,e.clientY,e.pointerType==='mouse'?10:3,4));
 for(const ev of['pointerup','pointercancel'])addEventListener(ev,e=>{if(e.pointerType!=='mouse')mx=my=-999});
 document.documentElement.addEventListener('pointerleave',()=>{mx=my=-999;g.style.opacity=ring.style.opacity=0});
 (function draw(t){t=t||0;if(S.length||fxd){x.clearRect(0,0,W,H);fxd=false}y.clearRect(0,0,W,H);x.globalCompositeOperation=y.globalCompositeOperation='lighter';
